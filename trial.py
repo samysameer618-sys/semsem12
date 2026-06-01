@@ -4,16 +4,26 @@ import plotly.express as px
 import streamlit as st
 import seaborn as sns
 import matplotlib.pyplot as plt
+from pathlib import Path
 
 
- 
-df = pd.read_csv('D:\Sleep\sleep.csv')
+# Use a project-relative path so the script works regardless of local drives
+BASE_DIR = Path(__file__).resolve().parent
+csv_path = BASE_DIR / 'sleep.csv'
+if not csv_path.exists():
+    raise FileNotFoundError(f"sleep.csv not found at {csv_path}. Place sleep.csv next to trial.py")
+
+df = pd.read_csv(csv_path)
 print(df.head())
 
 df['Sleep Disorder'] = df['Sleep Disorder'].replace(np.nan, 'Normal')
 
 st.sidebar.header("sleep dashboard")
-st.sidebar.image("D:\Sleep\website.jpg")
+img_path = BASE_DIR / 'website.jpg'
+if img_path.exists():
+    st.sidebar.image(str(img_path))
+else:
+    st.sidebar.write("(website.jpg not found)")
 st.sidebar.write("Samy sameer")
 
 cat_filter = st.sidebar.selectbox('Filters',['Gender','Occupation','BMI Category',None,'Sleep Disorder'])
